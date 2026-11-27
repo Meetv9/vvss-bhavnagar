@@ -403,13 +403,13 @@
       </div>
 
       <div class="field">
-        <label for="gnati"><span class="num">૫</span> કઈ વણિક જ્ઞાતિ માંથી <span class="req" aria-hidden="true">*</span></label>
+        <label for="gnati"><span class="num">૫</span> આપની વણિક પેટા જ્ઞાતિ <span class="req" aria-hidden="true">*</span></label>
         <select id="gnati" name="gnati" required aria-describedby="gnati-err">
-          <option value="" selected disabled>— જ્ઞાતિ પસંદ કરો —</option>
+          <option value="" selected disabled>— પેટા જ્ઞાતિ પસંદ કરો —</option>
         </select>
         <div class="other" id="otherWrap" hidden>
           <input id="gnati_other" name="gnati_other" type="text" maxlength="60"
-                 placeholder="આપની જ્ઞાતિનું નામ લખો" aria-label="આપની જ્ઞાતિનું નામ" aria-describedby="gnati-err">
+                 placeholder="આપની પેટા જ્ઞાતિનું નામ લખો" aria-label="આપની પેટા જ્ઞાતિનું નામ" aria-describedby="gnati-err">
         </div>
         <p class="err" id="gnati-err" aria-live="polite"></p>
       </div>
@@ -534,8 +534,8 @@ const CITIES = [
         "મોબાઈલ નંબર ૧૦ આંકડાનો અને 6, 7, 8 કે 9 થી શરૂ થતો હોવો જોઈએ.";
     },
     gnati: () => {
-      if (!gnati.value) return "કૃપા કરી આપની વણિક જ્ઞાતિ પસંદ કરો.";
-      if (gnati.value === OTHER && !clean(other.value)) return "કૃપા કરી આપની જ્ઞાતિનું નામ લખો.";
+      if (!gnati.value) return "કૃપા કરી આપની વણિક પેટા જ્ઞાતિ પસંદ કરો.";
+      if (gnati.value === OTHER && !clean(other.value)) return "કૃપા કરી આપની પેટા જ્ઞાતિનું નામ લખો.";
       return "";
     },
     city: () => clean($("city").value) ? "" : "કૃપા કરી આપનું શહેર / ગામ લખો."
