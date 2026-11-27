@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VVSS ભાવનગર – વણિક પરિવાર માહિતી ફોર્મ</title>
+<meta name="description" content="શ્રી વિશ્વ વણિક સામાજીક સંગઠન, ભાવનગર – વણિક પરિવાર માહિતી ફોર્મ. જય વણિક!">
+<meta name="theme-color" content="#2b1d7a">
+
+<!-- WhatsApp / Facebook link preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="શ્રી વિશ્વ વણિક સામાજીક સંગઠન, ભાવનગર">
+<meta property="og:description" content="વણિક પરિવાર માહિતી ફોર્મ – કૃપા કરી આપની માહિતી ભરો. જય વણિક!">
+<meta property="og:image" content="https://meetv9.github.io/vvss-bhavnagar/banner.jpg">
+<meta property="og:url" content="https://meetv9.github.io/vvss-bhavnagar/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1d7a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f2c14e' font-family='sans-serif' font-weight='700'%3E%E0%AA%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@600;700;800&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #2b1d7a;
+    --navy-deep: #1d1259;
+    --maroon: #7b2f2b;
+    --gold: #d9a521;
+    --gold-soft: #f8ebc4;
+    --pink: #e0306f;
+    --orange: #c8541d;
+    --cream: #fbf5e6;
+    --paper: #ffffff;
+    --field: #fffdf8;
+    --ink: #2a2233;
+    --muted: #6a6175;
+    --line: #e4d8bd;
+    --error: #b3261e;
+    --error-bg: #fff4f3;
+    --ok: #1f7a4a;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 50% -200px, #fff3cf 0%, rgba(255, 243, 207, 0) 70%),
+      var(--cream);
+    color: var(--ink);
+    font-family: "Hind Vadodara", "Noto Sans Gujarati", "Shruti", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Banner ---------- */
+  .hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(43, 29, 122, 0.18);
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    margin-top: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(60, 40, 10, 0.08);
+    overflow: hidden;
+  }
+
+  .card-head {
+    position: relative;
+    padding: 24px 20px 18px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff8e4 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .card-head::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--navy), var(--gold) 50%, var(--navy));
+  }
+
+  .eyebrow {
+    margin: 0 0 2px;
+    color: var(--orange);
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: "Baloo Bhai 2", "Hind Vadodara", sans-serif;
+    font-weight: 800;
+    font-size: clamp(25px, 6.4vw, 33px);
+    line-height: 1.25;
+    color: var(--maroon);
+  }
+
+  .ornament {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 8px auto 10px; color: var(--gold); font-size: 13px;
+  }
+  .ornament::before, .ornament::after {
+    content: ""; height: 1.5px; width: 56px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ornament::after { transform: scaleX(-1); }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .lead strong { color: var(--navy-deep); }
+
+  /* ---------- Form ---------- */
+  form {
+    display: grid;
+    gap: 20px;
+    padding: 22px 20px 24px;
+  }
+
+  .field label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 17.5px;
+    color: var(--navy-deep);
+    line-height: 1.35;
+  }
+
+  .num {
+    flex: none;
+    display: grid; place-items: center;
+    width: 27px; height: 27px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .req { color: var(--pink); font-weight: 700; }
+  .opt { color: var(--muted); font-weight: 500; font-size: 14.5px; }
+
+  input[type="text"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 17px;
+    color: var(--ink);
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+  }
+  textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+  ::placeholder { color: #a39aa8; opacity: 1; }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    background: #fff;
+    box-shadow: 0 0 0 3.5px rgba(43, 29, 122, 0.14);
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--error) !important;
+    background: var(--error-bg) !important;
+  }
+  [aria-invalid="true"]:focus { box-shadow: 0 0 0 3.5px rgba(179, 38, 30, 0.14) !important; }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%232b1d7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    cursor: pointer;
+  }
+  select:invalid, select option[value=""] { color: #a39aa8; }
+  select option { color: var(--ink); }
+
+  .phone { display: flex; }
+  .phone .cc {
+    flex: none;
+    display: grid; place-items: center;
+    padding: 0 13px;
+    background: var(--gold-soft);
+    color: var(--navy-deep);
+    font-weight: 600;
+    border: 1.5px solid var(--line);
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+  }
+  .phone input { border-radius: 0 10px 10px 0; letter-spacing: 0.04em; }
+
+  .hint {
+    display: flex; justify-content: space-between; gap: 12px;
+    margin: 6px 2px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .count { flex: none; font-variant-numeric: tabular-nums; }
+
+  .err {
+    margin: 6px 2px 0;
+    color: var(--error);
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  .err:empty { margin: 0; }
+
+  .other { margin-top: 10px; }
+  .other[hidden] { display: none; }
+
+  /* Honeypot – hidden from people, bots fill it */
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .form-error {
+    padding: 12px 14px;
+    color: var(--error);
+    background: #fdecea;
+    border: 1px solid #f3c3bf;
+    border-radius: 10px;
+    font-size: 15.5px;
+  }
+  .form-error[hidden] { display: none; }
+
+  .submit {
+    position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%;
+    padding: 14px 18px 13px;
+    font-family: "Baloo Bhai 2", "Hind Vadodara", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, #3b2a9a 0%, var(--navy-deep) 100%);
+    border: 0;
+    border-bottom: 3px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(43, 29, 122, 0.28);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s, filter 0.15s;
+  }
+  .submit:hover { filter: brightness(1.08); }
+  .submit:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(43, 29, 122, 0.28); }
+  .submit:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .submit[disabled] { cursor: progress; filter: saturate(0.6) brightness(0.95); }
+
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .spinner[hidden] { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .privacy {
+    margin: -6px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  /* ---------- Thank you ---------- */
+  .thanks { padding: 34px 22px 30px; text-align: center; }
+  .thanks[hidden] { display: none; }
+  .tick {
+    display: grid; place-items: center;
+    width: 72px; height: 72px; margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #e6f4ec;
+    color: var(--ok);
+  }
+  .thanks h2 { margin-bottom: 6px; }
+  .thanks p { margin: 0 0 6px; color: var(--muted); }
+  .thanks .jay {
+    margin: 14px 0 22px;
+    font-family: "Baloo Bhai 2", sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--orange);
+  }
+  .again {
+    padding: 12px 20px;
+    font: inherit; font-weight: 600; font-size: 16px;
+    color: var(--navy-deep);
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .again:hover { background: #f4e0a6; }
+  .again:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  footer .org {
+    font-family: "Baloo Bhai 2", sans-serif;
+    font-weight: 700; font-size: 17px;
+    color: var(--maroon);
+  }
+  footer a { color: var(--navy); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (min-width: 600px) {
+    .wrap { padding-top: 28px; }
+    form { padding: 26px 30px 30px; }
+    .card-head { padding: 28px 30px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <img src="banner.jpg" width="1502" height="754"
+         alt="પૂર્વ મુખ્યમંત્રી શ્રી છબીલદાસ મહેતા પ્રેરિત – શ્રી વિશ્વ વણિક સામાજીક સંગઠન, ભાવનગર આપનું હાર્દિક સ્વાગત કરે છે.">
+    <h1 class="sr-only">શ્રી વિશ્વ વણિક સામાજીક સંગઠન, ભાવનગર</h1>
+  </header>
+
+  <!-- ================= FORM ================= -->
+  <section class="card" id="formCard" aria-labelledby="formTitle">
+    <div class="card-head">
+      <p class="eyebrow">જય વણિક • સંગઠન એજ શક્તિ</p>
+      <h2 id="formTitle">વણિક પરિવાર માહિતી ફોર્મ</h2>
+      <div class="ornament" aria-hidden="true">❖</div>
+      <p class="lead">કૃપા કરી નીચેની માહિતી ભરીને <strong>“માહિતી મોકલો”</strong> બટન દબાવો.
+        ગુજરાતી કે અંગ્રેજી – કોઈ પણ ભાષામાં લખી શકો છો. <span class="req">*</span> ફરજિયાત છે.</p>
+    </div>
+
+    <form id="vvssForm" novalidate>
+
+      <div class="field">
+        <label for="name"><span class="num">૧</span> નામ <span class="req" aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" maxlength="60" autocomplete="given-name"
+               placeholder="દા.ત. રમેશભાઈ" required aria-describedby="name-err">
+        <p class="err" id="name-err" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="surname"><span class="num">૨</span> અટક <span class="req" aria-hidden="true">*</span></label>
+        <input id="surname" name="surname" type="text" maxlength="60" autocomplete="family-name"
+               placeholder="દા.ત. શાહ" required aria-describedby="surname-err">
+        <p class="err" id="surname-err" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="mobile"><span class="num">૩</span> મોબાઈલ નં. <span class="req" aria-hidden="true">*</span></label>
+        <div class="phone">
+          <span class="cc" aria-hidden="true">+91</span>
+          <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel-national"
+                 placeholder="૧૦ આંકડાનો નંબર" required aria-describedby="mobile-err">
+        </div>
+        <p class="err" id="mobile-err" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="intro"><span class="num">૪</span> આપનો ટૂંકો પરિચય <span class="opt">(વૈકલ્પિક)</span></label>
+        <textarea id="intro" name="intro" maxlength="500" rows="4"
+                  placeholder="દા.ત. વ્યવસાય / અભ્યાસ, પરિવાર, સમાજ સેવા વિશે બે-ત્રણ લીટીમાં"
+                  aria-describedby="intro-hint intro-count"></textarea>
+        <div class="hint"><span id="intro-hint">ઇચ્છા હોય તો જ લખો – બે-ત્રણ લીટી પૂરતી છે.</span><span class="count" id="intro-count">0 / 500</span></div>
+      </div>
+
+      <div class="field">
+        <label for="gnati"><span class="num">૫</span> કઈ વણિક જ્ઞાતિ માંથી <span class="req" aria-hidden="true">*</span></label>
+        <select id="gnati" name="gnati" required aria-describedby="gnati-err">
+          <option value="" selected disabled>— જ્ઞાતિ પસંદ કરો —</option>
+        </select>
+        <div class="other" id="otherWrap" hidden>
+          <input id="gnati_other" name="gnati_other" type="text" maxlength="60"
+                 placeholder="આપની જ્ઞાતિનું નામ લખો" aria-label="આપની જ્ઞાતિનું નામ" aria-describedby="gnati-err">
+        </div>
+        <p class="err" id="gnati-err" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="city"><span class="num">૬</span> શહેર / ગામ <span class="req" aria-hidden="true">*</span></label>
+        <input id="city" name="city" type="text" maxlength="60" autocomplete="address-level2" list="cities"
+               placeholder="દા.ત. ભાવનગર" required aria-describedby="city-err">
+        <datalist id="cities"></datalist>
+        <p class="err" id="city-err" aria-live="polite"></p>
+      </div>
+
+      <!-- Spam trap: leave empty -->
+      <div class="hp" aria-hidden="true">
+        <label for="nickname_extra">Leave this empty</label>
+        <input id="nickname_extra" name="nickname_extra" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-error" id="formError" role="alert" hidden></div>
+
+      <button class="submit" type="submit" id="submitBtn">
+        <span class="spinner" id="spinner" hidden></span>
+        <span id="submitText">માહિતી મોકલો</span>
+      </button>
+
+      <p class="privacy">🔒 આપની માહિતી ફક્ત સંગઠનના સામાજિક કાર્ય માટે જ ઉપયોગમાં લેવાશે.</p>
+    </form>
+  </section>
+
+  <!-- ================= THANK YOU ================= -->
+  <section class="card thanks" id="thanks" hidden aria-live="polite" tabindex="-1">
+    <div class="tick" aria-hidden="true">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h2 id="thanksTitle">આભાર!</h2>
+    <p>આપની માહિતી સફળતાપૂર્વક સંગઠનને મળી ગઈ છે.</p>
+    <p>શ્રી વિશ્વ વણિક સામાજીક સંગઠન, ભાવનગર સાથે જોડાવા બદલ હાર્દિક આભાર.</p>
+    <p class="jay">🙏 જય વણિક 🙏</p>
+    <button class="again" type="button" id="againBtn">પરિવારના બીજા સભ્યની માહિતી ભરો</button>
+  </section>
+
+  <footer>
+    <div class="org">શ્રી વિશ્વ વણિક સામાજીક સંગઠન, ભાવનગર</div>
+    <div>પૂર્વ મુખ્યમંત્રી શ્રી છબીલદાસ મહેતા પ્રેરિત</div>
+    <div>સંપર્ક: <a href="mailto:vvssbhavnagar@gmail.com">vvssbhavnagar@gmail.com</a></div>
+  </footer>
+</main>
+
+<script src="config.js"></script>
+<script>
+/* The Google Apps Script "Web app" URL is set in config.js */
+const SCRIPT_URL = window.VVSS_SCRIPT_URL || "";
+
+/* Vanik gnati list – edit freely. "અન્ય" (others) is always added last. */
+const GNATIS = [
+  "દશા શ્રીમાળી",
+  "વીસા શ્રીમાળી",
+  "કપોળ",
+  "મોઢ",
+  "સોરઠિયા",
+  "ખડાયતા",
+  "દશા પોરવાડ",
+  "વીસા પોરવાડ",
+  "લાડ",
+  "દિશાવાળ",
+  "ઝારોળા",
+  "મેવાડા",
+  "નાગર વણિક",
+  "ઓસવાળ",
+  "નીમા",
+  "વાયડા",
+  "ગુર્જર",
+  "હરસોલા",
+  "અગ્રવાલ",
+  "માહેશ્વરી"
+];
+const OTHER = "અન્ય";
+
+/* City suggestions (people can still type any city / village). */
+const CITIES = [
+  "ભાવનગર", "મહુવા", "પાલીતાણા", "તળાજા", "સિહોર", "ગારીયાધાર", "ઉમરાળા",
+  "વલ્લભીપુર", "ઘોઘા", "જેસર", "બોટાદ", "અમરેલી", "રાજકોટ", "અમદાવાદ",
+  "સુરત", "વડોદરા", "જૂનાગઢ", "જામનગર", "ગાંધીનગર", "મુંબઈ"
+];
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("vvssForm");
+  const gnati = $("gnati");
+  const otherWrap = $("otherWrap");
+  const other = $("gnati_other");
+  const intro = $("intro");
+  const introCount = $("intro-count");
+  const formError = $("formError");
+  const btn = $("submitBtn");
+  const spinner = $("spinner");
+  const btnText = $("submitText");
+
+  // Fill dropdown + city suggestions
+  [...GNATIS, OTHER].forEach((g) => gnati.add(new Option(g, g)));
+  const dl = $("cities");
+  CITIES.forEach((c) => { const o = document.createElement("option"); o.value = c; dl.appendChild(o); });
+
+  // Gujarati digits (૦-૯) -> 0-9, then keep only the 10-digit Indian mobile number
+  const toAscii = (s) => s.replace(/[૦-૯]/g, (d) => String(d.charCodeAt(0) - 0x0AE6));
+  function normMobile(v) {
+    let d = toAscii(v || "").replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+    return d;
+  }
+  const clean = (v) => (v || "").replace(/\s+/g, " ").trim();
+
+  const rules = {
+    name: () => clean($("name").value) ? "" : "કૃપા કરી આપનું નામ લખો.",
+    surname: () => clean($("surname").value) ? "" : "કૃપા કરી આપની અટક લખો.",
+    mobile: () => {
+      const raw = $("mobile").value.trim();
+      if (!raw) return "કૃપા કરી મોબાઈલ નંબર લખો.";
+      return /^[6-9]\d{9}$/.test(normMobile(raw)) ? "" :
+        "મોબાઈલ નંબર ૧૦ આંકડાનો અને 6, 7, 8 કે 9 થી શરૂ થતો હોવો જોઈએ.";
+    },
+    gnati: () => {
+      if (!gnati.value) return "કૃપા કરી આપની વણિક જ્ઞાતિ પસંદ કરો.";
+      if (gnati.value === OTHER && !clean(other.value)) return "કૃપા કરી આપની જ્ઞાતિનું નામ લખો.";
+      return "";
+    },
+    city: () => clean($("city").value) ? "" : "કૃપા કરી આપનું શહેર / ગામ લખો."
+  };
+
+  function check(key) {
+    const msg = rules[key]();
+    const el = (key === "gnati" && gnati.value === OTHER) ? other : $(key);
+    $(key + "-err").textContent = msg;
+    [ $(key), key === "gnati" ? other : null ].forEach((n) => n && n.removeAttribute("aria-invalid"));
+    if (msg) el.setAttribute("aria-invalid", "true");
+    return msg ? el : null;
+  }
+
+  // Re-check a field once the person has left it (and live after that)
+  const touched = new Set();
+  Object.keys(rules).forEach((key) => {
+    const inputs = key === "gnati" ? [gnati, other] : [$(key)];
+    inputs.forEach((inp) => {
+      inp.addEventListener("blur", () => { touched.add(key); check(key); });
+      inp.addEventListener("input", () => { if (touched.has(key)) check(key); });
+      inp.addEventListener("change", () => { if (touched.has(key)) check(key); });
+    });
+  });
+
+  gnati.addEventListener("change", () => {
+    const isOther = gnati.value === OTHER;
+    otherWrap.hidden = !isOther;
+    if (isOther) other.focus();
+  });
+
+  intro.addEventListener("input", () => {
+    introCount.textContent = intro.value.length + " / 500";
+  });
+
+  function setLoading(on) {
+    btn.disabled = on;
+    spinner.hidden = !on;
+    btnText.textContent = on ? "મોકલી રહ્યા છીએ…" : "માહિતી મોકલો";
+  }
+
+  function showError(msg) {
+    formError.textContent = msg;
+    formError.hidden = !msg;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showError("");
+
+    let firstBad = null;
+    Object.keys(rules).forEach((key) => { touched.add(key); const bad = check(key); if (bad && !firstBad) firstBad = bad; });
+    if (firstBad) {
+      firstBad.focus();
+      firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    // Bots fill hidden fields – pretend success, send nothing
+    if ($("nickname_extra").value) { showThanks(clean($("name").value)); return; }
+
+    if (!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)) {
+      showError("આ ફોર્મ હજુ Google Sheet સાથે જોડાયેલ નથી (setup બાકી છે). કૃપા કરી સંગઠનનો સંપર્ક કરો.");
+      return;
+    }
+
+    const payload = new URLSearchParams({
+      name: clean($("name").value),
+      surname: clean($("surname").value),
+      mobile: normMobile($("mobile").value),
+      intro: intro.value.trim(),
+      gnati: gnati.value === OTHER ? clean(other.value) + " (અન્ય)" : gnati.value,
+      city: clean($("city").value),
+      nickname_extra: ""
+    });
+
+    setLoading(true);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    try {
+      const res = await fetch(SCRIPT_URL, { method: "POST", body: payload, signal: ctrl.signal });
+      const out = await res.json();
+      if (!out || out.result !== "success") throw new Error((out && out.message) || "failed");
+      showThanks(payload.get("name"));
+    } catch (err) {
+      console.error(err);
+      showError("માફ કરશો, માહિતી મોકલી શકાઈ નહીં. કૃપા કરી ઇન્ટરનેટ ચાલુ છે તે તપાસી ફરી “માહિતી મોકલો” દબાવો.");
+    } finally {
+      clearTimeout(timer);
+      setLoading(false);
+    }
+  });
+
+  function showThanks(name) {
+    $("thanksTitle").textContent = name ? "આભાર, " + name + "!" : "આભાર!";
+    $("formCard").hidden = true;
+    const t = $("thanks");
+    t.hidden = false;
+    t.focus({ preventScroll: true });
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("againBtn").addEventListener("click", () => {
+    form.reset();
+    otherWrap.hidden = true;
+    introCount.textContent = "0 / 500";
+    touched.clear();
+    form.querySelectorAll("[aria-invalid]").forEach((n) => n.removeAttribute("aria-invalid"));
+    form.querySelectorAll(".err").forEach((n) => (n.textContent = ""));
+    showError("");
+    $("thanks").hidden = true;
+    $("formCard").hidden = false;
+    $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => $("name").focus({ preventScroll: true }), 350);
+  });
+})();
+</script>
+</body>
+</html>
